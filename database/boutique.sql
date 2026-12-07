@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : lun. 07 déc. 2026 à 20:08
+-- Généré le : lun. 07 déc. 2026 à 21:03
 -- Version du serveur : 10.11.16-MariaDB
 -- Version de PHP : 8.5.12
 
@@ -58,13 +58,6 @@ CREATE TABLE `commandes` (
   `statut` enum('en_attente','confirmee','expediee','livree','annulee') NOT NULL DEFAULT 'en_attente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Déchargement des données de la table `commandes`
---
-
-INSERT INTO `commandes` (`id`, `utilisateur_id`, `date_commande`, `adresse_livraison`, `telephone`, `total`, `statut`) VALUES
-(1, 2, '2026-12-03 17:09:39', 'sfax', '9511618', 60.00, 'livree');
-
 -- --------------------------------------------------------
 
 --
@@ -79,13 +72,6 @@ CREATE TABLE `commande_lignes` (
   `quantite` int(11) NOT NULL,
   `prix_unitaire` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Déchargement des données de la table `commande_lignes`
---
-
-INSERT INTO `commande_lignes` (`id`, `commande_id`, `produit_id`, `taille`, `quantite`, `prix_unitaire`) VALUES
-(1, 1, 3, 'M', 1, 60.00);
 
 -- --------------------------------------------------------
 
@@ -119,12 +105,8 @@ CREATE TABLE `photos_produit` (
 --
 
 INSERT INTO `photos_produit` (`id`, `produit_id`, `face`, `fichier`) VALUES
-(7, 3, 'avant', 'hoodie-avant.jpg'),
-(8, 3, 'arriere', 'hoodie-arriere.jpg'),
-(9, 1, 'avant', 'tshirt-avant.jpg'),
-(10, 1, 'droite', 'tshirt-droite.jpg'),
-(11, 1, 'arriere', 'tshirt-arrier.jpg'),
-(12, 1, 'gauche', 'tshirt-gauche.jpg');
+(17, 5, 'avant', 'tshirt-avant.jpg'),
+(19, 5, 'arriere', 'tshirt-arrier.jpg');
 
 -- --------------------------------------------------------
 
@@ -148,10 +130,7 @@ CREATE TABLE `produits` (
 --
 
 INSERT INTO `produits` (`id`, `categorie_id`, `nom`, `description`, `prix`, `image`, `modele_3d`, `actif`) VALUES
-(1, 1, 'T-shirt basique', 'T-shirt en coton, coupe droite.', 25.00, 'tshirt-avant.jpg', 'tshirt.glb', 0),
-(2, 2, 'Robe d\'été', 'Robe légère à motif floral.', 45.00, 'robe-femme.jpg', 'robe.glb', 1),
-(3, 1, 'Sweat à capuche TRUTH MATTERS', 'Sweat gris à zip.', 60.00, NULL, NULL, 1),
-(4, 1, 'T-shirt basique', NULL, 60.00, NULL, NULL, 1);
+(5, 1, 'T-shirt basique', 'Hodiees for men', 60.00, 'tshirt-avant.jpg', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -171,16 +150,8 @@ CREATE TABLE `tailles_stock` (
 --
 
 INSERT INTO `tailles_stock` (`id`, `produit_id`, `taille`, `quantite`) VALUES
-(12, 2, 'S', 5),
-(13, 2, 'M', 7),
-(14, 2, 'L', 2),
-(36, 1, 'S', 10),
-(37, 1, 'M', 15),
-(38, 1, 'L', 8),
-(47, 3, 'M', 9),
-(48, 3, 'L', 55),
-(49, 4, 'M', 2),
-(50, 4, 'S', 2);
+(51, 5, 'M', 10),
+(52, 5, 'S', 10);
 
 -- --------------------------------------------------------
 
@@ -301,19 +272,19 @@ ALTER TABLE `panier`
 -- AUTO_INCREMENT pour la table `photos_produit`
 --
 ALTER TABLE `photos_produit`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT pour la table `produits`
 --
 ALTER TABLE `produits`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT pour la table `tailles_stock`
 --
 ALTER TABLE `tailles_stock`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT pour la table `utilisateurs`
