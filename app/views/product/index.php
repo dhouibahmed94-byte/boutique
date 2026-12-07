@@ -18,22 +18,14 @@
     <div class="grille">
         <?php foreach ($produits as $p): ?>
             <a href="<?= BASE_URL ?>/product/afficher/<?= (int) $p['id'] ?>" class="carte">
-                <div class="photo3d">
-                    <div class="photo3d-inner">
-                        <div class="photo3d-face photo3d-avant">
+                <div class="retournement">
+                    <div class="retournement-inner">
+                        <div class="face face-avant">
                             <img src="<?= BASE_URL ?>/images/<?= htmlspecialchars($p['faces']['avant']) ?>"
                                  alt="<?= htmlspecialchars($p['nom']) ?>">
                         </div>
-                        <div class="photo3d-face photo3d-droite">
-                            <img src="<?= BASE_URL ?>/images/<?= htmlspecialchars($p['faces']['droite']) ?>"
-                                 alt="" aria-hidden="true">
-                        </div>
-                        <div class="photo3d-face photo3d-arriere">
+                        <div class="face face-arriere">
                             <img src="<?= BASE_URL ?>/images/<?= htmlspecialchars($p['faces']['arriere']) ?>"
-                                 alt="" aria-hidden="true">
-                        </div>
-                        <div class="photo3d-face photo3d-gauche">
-                            <img src="<?= BASE_URL ?>/images/<?= htmlspecialchars($p['faces']['gauche']) ?>"
                                  alt="" aria-hidden="true">
                         </div>
                     </div>

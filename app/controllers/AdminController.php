@@ -2,8 +2,7 @@
 class AdminController extends Controller
 {
     // Faces photographiées, dans l'ordre d'affichage
-    private const FACES = ['avant', 'droite', 'arriere', 'gauche'];
-
+private const FACES = ['avant', 'droite', 'arriere', 'gauche'];
     // Taille maximale d'une photo : 2 Mo
     private const TAILLE_MAX = 2 * 1024 * 1024;
 

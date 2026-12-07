@@ -395,3 +395,45 @@ button:disabled { background: #aaa; cursor: not-allowed; }
     .fiche { grid-template-columns: 1fr; }
     .entete { flex-direction: column; gap: .5rem; }
 }
+/* ===== Carte qui se retourne ===== */
+.retournement {
+    perspective: 1000px;
+    height: 240px;
+    margin-bottom: .6rem;
+}
+
+.retournement-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform .6s ease;
+    transform-style: preserve-3d;
+}
+
+/* Retournement : l'arrière est affiché */
+.retournement.retourne .retournement-inner {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* L'arrière est déjà retourné de 180° dans sa propre face */
+.face-arriere {
+    transform: rotateY(180deg);
+}
+
+.face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #D9C8B4;
+    user-select: none;
+    -webkit-user-drag: none;
+}

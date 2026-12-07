@@ -10,8 +10,10 @@
     </ul>
 <?php endif; ?>
 
-<form method="post" action="<?= BASE_URL ?>/admin/produitEnregistrer" class="formulaire">
+<form method="post" action="<?= BASE_URL ?>/admin/produitEnregistrer" class="formulaire"
+      enctype="multipart/form-data">
     <input type="hidden" name="id" value="<?= (int) $id ?>">
+    <input type="hidden" name="image_actuelle" value="<?= htmlspecialchars($valeurs['image']) ?>">
 
     <label>Catégorie
         <select name="categorie_id" required>
@@ -37,19 +39,36 @@
         <input type="text" name="prix" value="<?= htmlspecialchars((string) $valeurs['prix']) ?>" required>
     </label>
 
-    <label>Image principale (nom du fichier dans public/images)
-        <input type="text" name="image" value="<?= htmlspecialchars($valeurs['image']) ?>"
-               placeholder="ex. hoodie-avant.jpg">
-    </label>
-
     <label class="case">
         <input type="checkbox" name="actif" <?= $valeurs['actif'] ? 'checked' : '' ?>>
         Visible sur le site
     </label>
 
+    <h3>Photos</h3>
+    <p class="aide">JPG, PNG ou WebP, 2 Mo maximum. La photo « avant » est la photo principale du catalogue.</p>
+
+    <?php
+    $libellesFaces = ['avant' => 'Avant', 'arriere' => 'Arrière'];
+    ?>
+    <div class="photos-grille">
+        <?php foreach ($libellesFaces as $code => $libelle): ?>
+            <?php
+            $fichierActuel = $photos[$code] ?? ($code === 'avant' ? $valeurs['image'] : '');
+            ?>
+            <div class="photo-champ">
+                <?php if ($fichierActuel !== ''): ?>
+                    <img src="<?= BASE_URL ?>/images/<?= htmlspecialchars($fichierActuel) ?>" alt="">
+                <?php else: ?>
+                    <div class="vide">Aucune photo</div>
+                <?php endif; ?>
+                <strong><?= $libelle ?></strong>
+                <input type="file" name="photo_<?= $code ?>" accept="image/jpeg,image/png,image/webp">
+            </div>
+        <?php endforeach; ?>
+    </div>
+
     <h3>Tailles et stock</h3>
     <?php
-    // Lignes existantes, plus 3 lignes vides pour en ajouter
     $lignes = array_merge($tailles, array_fill(0, 3, ['taille' => '', 'quantite' => '']));
     ?>
     <?php foreach ($lignes as $t): ?>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : lun. 07 déc. 2026 à 21:03
+-- Généré le : lun. 07 déc. 2026 à 23:24
 -- Version du serveur : 10.11.16-MariaDB
 -- Version de PHP : 8.5.12
 
@@ -58,6 +58,14 @@ CREATE TABLE `commandes` (
   `statut` enum('en_attente','confirmee','expediee','livree','annulee') NOT NULL DEFAULT 'en_attente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `commandes`
+--
+
+INSERT INTO `commandes` (`id`, `utilisateur_id`, `date_commande`, `adresse_livraison`, `telephone`, `total`, `statut`) VALUES
+(2, 2, '2026-12-07 21:29:20', 'sfax', '9511618', 350.00, 'livree'),
+(3, 3, '2026-12-07 22:22:28', 'sfax', '28653257', 390.00, 'confirmee');
+
 -- --------------------------------------------------------
 
 --
@@ -72,6 +80,17 @@ CREATE TABLE `commande_lignes` (
   `quantite` int(11) NOT NULL,
   `prix_unitaire` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `commande_lignes`
+--
+
+INSERT INTO `commande_lignes` (`id`, `commande_id`, `produit_id`, `taille`, `quantite`, `prix_unitaire`) VALUES
+(2, 2, 7, 'M', 1, 150.00),
+(3, 2, 5, 'S', 1, 60.00),
+(4, 2, 6, 'M', 2, 70.00),
+(5, 3, 8, 'S', 1, 180.00),
+(6, 3, 6, 'M', 3, 70.00);
 
 -- --------------------------------------------------------
 
@@ -106,7 +125,13 @@ CREATE TABLE `photos_produit` (
 
 INSERT INTO `photos_produit` (`id`, `produit_id`, `face`, `fichier`) VALUES
 (17, 5, 'avant', 'tshirt-avant.jpg'),
-(19, 5, 'arriere', 'tshirt-arrier.jpg');
+(19, 5, 'arriere', 'tshirt-arrier.jpg'),
+(21, 6, 'avant', 'tshirt1-avant.jpg'),
+(22, 6, 'arriere', 'tshirt1-arrier.jpg'),
+(25, 7, 'avant', 'north-face-avant.jpg'),
+(26, 7, 'arriere', 'north-face-arrier.jpg'),
+(30, 8, 'avant', '20261207222813-avant-doudone-fille-avant.jpg'),
+(31, 8, 'arriere', '20261207222813-arriere-doudane-fille-arrier.jpg');
 
 -- --------------------------------------------------------
 
@@ -130,7 +155,10 @@ CREATE TABLE `produits` (
 --
 
 INSERT INTO `produits` (`id`, `categorie_id`, `nom`, `description`, `prix`, `image`, `modele_3d`, `actif`) VALUES
-(5, 1, 'T-shirt basique', 'Hodiees for men', 60.00, 'tshirt-avant.jpg', NULL, 1);
+(5, 1, 'T-shirt basique', 'Hodiees for men', 60.00, 'tshirt-avant.jpg', NULL, 1),
+(6, 1, 'Hoodies', 'hoodies for men', 70.00, 'tshirt1-avant.jpg', NULL, 1),
+(7, 2, 'THE NORTH FACE', 'Doudoune femme THE NORTH FACE', 150.00, 'north-face-avant.jpg', NULL, 1),
+(8, 3, 'doudone-fille-avant', 'doudone-fille-avant', 180.00, '20261207222813-avant-doudone-fille-avant.jpg', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -151,7 +179,13 @@ CREATE TABLE `tailles_stock` (
 
 INSERT INTO `tailles_stock` (`id`, `produit_id`, `taille`, `quantite`) VALUES
 (51, 5, 'M', 10),
-(52, 5, 'S', 10);
+(52, 5, 'S', 9),
+(55, 7, 'M', 4),
+(56, 7, 'S', 5),
+(57, 8, 'M', 10),
+(58, 8, 'S', 9),
+(59, 6, 'M', 7),
+(60, 6, 'S', 5);
 
 -- --------------------------------------------------------
 
@@ -176,7 +210,8 @@ CREATE TABLE `utilisateurs` (
 
 INSERT INTO `utilisateurs` (`id`, `nom`, `email`, `mot_de_passe`, `telephone`, `adresse`, `role`, `created_at`) VALUES
 (1, 'Admin', 'admin@boutique.local', 'a_changer', NULL, NULL, 'admin', '2026-12-03 13:40:57'),
-(2, 'Ahmed Dhouib', 'dhouibahmed94@gmail.com', 'ahmed123', '9511618', 'sfax', 'client', '2026-12-03 16:31:09');
+(2, 'Ahmed Dhouib', 'dhouibahmed94@gmail.com', 'ahmed123', '9511618', 'sfax', 'client', '2026-12-03 16:31:09'),
+(3, 'abdessalem baccar', 'baccar.abdessalem@enis.tn', 'ebsi123', '28653257', 'sfax', 'client', '2026-12-07 22:21:28');
 
 --
 -- Index pour les tables déchargées
@@ -254,43 +289,43 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT pour la table `commandes`
 --
 ALTER TABLE `commandes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT pour la table `commande_lignes`
 --
 ALTER TABLE `commande_lignes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT pour la table `panier`
 --
 ALTER TABLE `panier`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT pour la table `photos_produit`
 --
 ALTER TABLE `photos_produit`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT pour la table `produits`
 --
 ALTER TABLE `produits`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT pour la table `tailles_stock`
 --
 ALTER TABLE `tailles_stock`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
 
 --
 -- AUTO_INCREMENT pour la table `utilisateurs`
 --
 ALTER TABLE `utilisateurs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Contraintes pour les tables déchargées
