@@ -1,0 +1,181 @@
+21:49:56
+methode: POST
+POST: Array
+(
+    [id] => 3
+    [categorie_id] => 1
+    [nom] => Sweat à capuche TRUTH MATTERS
+    [description] => Sweat gris à zip.
+    [prix] => 60.00
+    [image] => robe-femme.jpg
+    [actif] => on
+    [taille] => Array
+        (
+            [0] => M
+            [1] => L
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+    [quantite] => Array
+        (
+            [0] => 10
+            [1] => 55
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+)
+
+FILES: Array
+(
+)
+
+post_max_size: 40M
+
+21:50:18
+methode: POST
+POST: Array
+(
+    [id] => 3
+    [categorie_id] => 1
+    [nom] => Sweat à capuche TRUTH MATTERS
+    [description] => Sweat gris à zip.
+    [prix] => 60.00
+    [image] => robe-femme.jpg
+    [actif] => on
+    [taille] => Array
+        (
+            [0] => M
+            [1] => L
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+    [quantite] => Array
+        (
+            [0] => 10
+            [1] => 55
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+)
+
+FILES: Array
+(
+)
+
+post_max_size: 40M
+
+21:50:35
+methode: POST
+POST: Array
+(
+    [id] => 3
+    [categorie_id] => 1
+    [nom] => Sweat à capuche TRUTH MATTERS
+    [description] => Sweat gris à zip.
+    [prix] => 60.00
+    [image] => hoodie-avant.jpg
+    [actif] => on
+    [taille] => Array
+        (
+            [0] => M
+            [1] => L
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+    [quantite] => Array
+        (
+            [0] => 10
+            [1] => 55
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+)
+
+FILES: Array
+(
+)
+
+post_max_size: 40M
+
+22:12:33
+methode: POST
+POST: Array
+(
+    [id] => 3
+    [categorie_id] => 1
+    [nom] => Sweat à capuche TRUTH MATTERS
+    [description] => Sweat gris à zip.
+    [prix] => 60.00
+    [image] => hoodie-avant.jpg
+    [actif] => on
+    [taille] => Array
+        (
+            [0] => M
+            [1] => L
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+    [quantite] => Array
+        (
+            [0] => 9
+            [1] => 55
+            [2] => 
+            [3] => 
+            [4] => 
+        )
+
+)
+
+FILES: Array
+(
+)
+
+post_max_size: 40M
+
+19:53:22
+methode: POST
+POST: Array
+(
+    [id] => 0
+    [categorie_id] => 1
+    [nom] => T-shirt basique
+    [description] => 
+    [prix] => 60.00
+    [image] => tshirt-avant.jpg
+    [actif] => on
+    [taille] => Array
+        (
+            [0] => M
+            [1] => S
+            [2] => 
+        )
+
+    [quantite] => Array
+        (
+            [0] => 2
+            [1] => 2
+            [2] => 
+        )
+
+)
+
+FILES: Array
+(
+)
+
+post_max_size: 40M
+

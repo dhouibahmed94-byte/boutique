@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Si le fichier ou le dossier demandé existe (css, js, images...), on le sert directement
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Sinon, tout passe par index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]

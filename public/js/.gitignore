@@ -1,0 +1,12 @@
+# Fichiers de test et de débogage
+debug_upload.txt
+public/test_db.php
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Journaux
+*.log
