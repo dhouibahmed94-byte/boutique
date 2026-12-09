@@ -436,4 +436,17 @@ button:disabled { background: #aaa; cursor: not-allowed; }
     background: #D9C8B4;
     user-select: none;
     -webkit-user-drag: none;
+}/* ===== Cartes de l'accueil (images directes, sans cube) ===== */
+.grille > .carte {
+    display: flex;
+    flex-direction: column;
+}
+
+.grille > .carte > img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #D9C8B4;
 }
